@@ -330,6 +330,8 @@
   .gate-box img{ width:88px; height:88px; border-radius:50%; margin:0 auto 20px; box-shadow:0 8px 20px rgba(11,42,40,0.2); }
   .gate-box h2{ font-size:22px; margin-bottom:16px; }
   .gate-box p{ color:var(--ink-soft); font-size:16.5px; text-align:left; margin-bottom:14px; }
+  .gate-list{ color:var(--ink-soft); font-size:16.5px; text-align:left; padding-left:1.6em; margin:0; }
+  .gate-list li{ margin-bottom:14px; padding-left:8px; }
   .gate-box .gate-rule{ font-family:'Times New Roman', Times, serif; font-size:14px; letter-spacing:0.08em; text-transform:uppercase; color:#7C5E2E; margin-bottom:18px; display:block; }
   .gate-actions{ margin-top:26px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
   .gate-decline{ font-family:'Times New Roman', Times, serif; font-size:15px; color:var(--ink-soft); text-decoration:underline; align-self:center; cursor:pointer; background:none; border:none; }
@@ -415,14 +417,13 @@
   /* ---------------- CUSTOM CURSOR & SCROLL PROGRESS ---------------- */
   #scrollProgress{ position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg, var(--brass), var(--brass-light)); z-index:1200; }
   @media (hover: hover) and (pointer: fine){
-    body.custom-cursor-active{ cursor:none; }
-    body.custom-cursor-active a, body.custom-cursor-active button{ cursor:none; }
+    body.custom-cursor-active, body.custom-cursor-active *:not(input):not(textarea):not(select){ cursor:none !important; }
   }
-  #cursorDot, #cursorRing{ position:fixed; top:0; left:0; pointer-events:none; z-index:2000; border-radius:50%; }
-  #cursorDot{ width:7px; height:7px; background:var(--brass); transform:translate(-50%,-50%); transition:opacity .2s ease; }
-  #cursorRing{ width:32px; height:32px; border:1px solid rgba(201,172,126,0.65); transform:translate(-50%,-50%); transition:width .25s ease, height .25s ease, border-color .25s ease, opacity .2s ease; }
-  #cursorRing.hovering{ width:52px; height:52px; border-color:#7C5E2E; }
-  #cursorDot.cursor-hidden, #cursorRing.cursor-hidden{ opacity:0; }
+  #cursorGavel{ position:fixed; top:0; left:0; pointer-events:none; z-index:2000; transition:opacity .2s ease; }
+  #cursorGavel svg{ display:block; transform-origin:30px 30px; transition:transform .12s ease; }
+  #cursorGavel.hovering svg{ transform:rotate(-16deg); }
+  #cursorGavel.strike svg{ transform:rotate(-38deg); }
+  #cursorGavel.cursor-hidden{ opacity:0; }
 
   /* ---------------- MOBILE MENU ---------------- */
   @media (max-width: 680px){
@@ -475,8 +476,16 @@
 </script>
 </head>
 <body class="gate-active">
-<div id="cursorRing" class="cursor-hidden" aria-hidden="true"></div>
-<div id="cursorDot" class="cursor-hidden" aria-hidden="true"></div>
+<div id="cursorGavel" class="cursor-hidden" aria-hidden="true">
+  <svg width="40" height="40" viewBox="0 0 40 40">
+    <g transform="rotate(-45 12 12)" fill="#A9895A" stroke="#F4F0E3" stroke-width="1">
+      <rect x="10" y="14" width="4" height="24" rx="2"/>
+      <rect x="2" y="6" width="20" height="10" rx="2"/>
+      <rect x="4" y="5" width="3" height="12" rx="1"/>
+      <rect x="17" y="5" width="3" height="12" rx="1"/>
+    </g>
+  </svg>
+</div>
 <div id="scrollProgress"></div>
 
 
@@ -486,10 +495,12 @@
     <span class="gate-rule">Bar Council of India Rules, 1961 — Rule 36</span>
     <h2>Disclaimer</h2>
     <p>The Bar Council of India does not permit advocates to solicit work or advertise. By clicking "I Agree" below, you acknowledge that:</p>
-    <p>— There has been no advertisement, personal communication, solicitation, invitation, or inducement by LS Associates or its members to solicit any work through this website.</p>
-    <p>— You wish to gain more information about LS Associates for your own information and use, of your own accord.</p>
-    <p>— No information on this website should be construed as legal advice, and no attorney-client relationship is created by viewing it.</p>
-    <p>— LS Associates is not liable for any consequence of action taken by you relying on material or information on this website.</p>
+    <ol class="gate-list">
+      <li>There has been no advertisement, personal communication, solicitation, invitation, or inducement by LS Associates or its members to solicit any work through this website.</li>
+      <li>You wish to gain more information about LS Associates for your own information and use, of your own accord.</li>
+      <li>No information on this website should be construed as legal advice, and no attorney-client relationship is created by viewing it.</li>
+      <li>LS Associates is not liable for any consequence of action taken by you relying on material or information on this website.</li>
+    </ol>
     <div class="gate-actions">
       <button class="btn btn-primary" id="gateAgree">I Agree, Proceed</button>
       <button class="gate-decline" id="gateDecline">Disagree &amp; Exit</button>
@@ -739,39 +750,21 @@
 
   (function initCustomCursor(){
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    if (!dot || !ring) return;
+    const gavel = document.getElementById('cursorGavel');
+    if (!gavel) return;
     document.body.classList.add('custom-cursor-active');
 
-    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-    let ringX = mouseX, ringY = mouseY;
-    let started = false;
-
     window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
-      if (!started) { ringX = mouseX; ringY = mouseY; started = true; }
-      dot.classList.remove('cursor-hidden');
-      ring.classList.remove('cursor-hidden');
+      gavel.style.transform = `translate(${e.clientX - 9}px, ${e.clientY - 9}px)`;
+      const el = e.target instanceof Element ? e.target : null;
+      // Form fields and the embedded map keep the normal system cursor
+      gavel.classList.toggle('cursor-hidden', !!(el && el.closest('input, textarea, select, iframe')));
+      gavel.classList.toggle('hovering', !!(el && el.closest('a, button, .practice-row')));
     });
-    document.addEventListener('mouseleave', () => {
-      dot.classList.add('cursor-hidden'); ring.classList.add('cursor-hidden');
-    });
-
-    function loop(){
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-      requestAnimationFrame(loop);
-    }
-    loop();
-
-    const hoverables = document.querySelectorAll('a, button, .value-card, .team-profile, input, select, textarea');
-    hoverables.forEach(el => {
-      el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
-    });
+    window.addEventListener('mousedown', () => gavel.classList.add('strike'));
+    window.addEventListener('mouseup', () => gavel.classList.remove('strike'));
+    document.addEventListener('mouseleave', () => gavel.classList.add('cursor-hidden'));
+    document.querySelectorAll('iframe').forEach(f => f.addEventListener('mouseenter', () => gavel.classList.add('cursor-hidden')));
   })();
 </script>
 
