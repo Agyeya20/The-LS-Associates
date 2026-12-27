@@ -272,7 +272,8 @@
   /* ---------------- ATTORNEYS ---------------- */
   .attorneys{ background:var(--cream-2); }
   .attorney-grid{ display:grid; grid-template-columns:repeat(2, minmax(240px, 300px)); gap:70px; justify-content:center; max-width:760px; margin:0 auto; }
-  .attorney-card{ text-align:center; }
+  .attorney-card{ text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .attorney-card > p{ flex:1; }
   .attorney-photo{ position:relative; width:100%; aspect-ratio:1/1; border-radius:50%; overflow:hidden; margin-bottom:20px; border:1px solid var(--line); }
   .attorney-photo img{ width:100%; height:100%; object-fit:cover; filter:grayscale(15%); transition:filter .3s ease, transform .5s ease; }
   .attorney-card:hover .attorney-photo img{ filter:grayscale(0%); transform:scale(1.05); }
@@ -718,7 +719,6 @@
   <!-- HERO -->
   <section class="hero">
     <canvas id="heroParticles" aria-hidden="true"></canvas>
-    <p class="photo-credit">Lady Justice photo: <a href="https://commons.wikimedia.org/wiki/File:Nyay_Devi_India.png" target="_blank" rel="noopener">Karan.jr.Singh</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, cropped and toned</p>
 
     <div class="wrap hero-grid">
       <div>
@@ -746,7 +746,7 @@
   <div class="trust-strip">
     <div class="wrap">
       <span>Bar Council of India Enrolled</span>
-      <span>ICSI Registered Practitioners</span>
+      <span>AIBE Registered Practitioners</span>
       <span>Legal 500 India Recommended</span>
       <span>Experienced Managing Partners</span>
     </div>
@@ -847,7 +847,7 @@
         </div>
         <div class="ap-step">
           <div class="ap-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 21V10l5 3V10l5 3V10l6 3v8M7 17h2M12 17h2M17 17h1M17 12V3h3v10"/></svg></div>
-          <h3>Sector Understanding</h3><p>Our partners work closely with manufacturing and NBFC clients and know the issues they face.</p>
+          <h3>Sector Understanding</h3><p>Our partners work closely with NBFC clients and know the issues they face.</p>
         </div>
         <div class="ap-step">
           <div class="ap-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2M16 16l3-8 3 8c-.9.6-1.9 1-3 1s-2.1-.4-3-1M2 16l3-8 3 8c-.9.6-1.9 1-3 1s-2.1-.4-3-1"/></svg></div>
@@ -862,15 +862,15 @@
     <div class="wrap">
       <div class="section-head center">
         <span class="eyebrow">Meet the Team</span>
-        <h2>Direct counsel, not case numbers</h2>
-        <p>Every matter is led personally by one of our two managing partners — never a junior associate alone.</p>
+        <h2>Two managing partners. Direct access, every time.</h2>
+        <p>Work directly with a managing partner. Lovely Singh or Sonakshi Verma personally leads every matter at LS Associates, from the first meeting to resolution.</p>
       </div>
       <div class="attorney-grid reveal-stagger">
         <div class="attorney-card">
           <div class="attorney-photo"><img src="lovely.jpg" alt="Lovely Singh, Managing Partner" width="480" height="480"></div>
           <h3>Lovely Singh</h3>
           <div class="role">Managing Partner</div>
-          <p>Contract drafting, trademark law &amp; indirect taxation. Enrolled with the Bar Council of Delhi. Works mainly with manufacturing clients.</p>
+          <p>B.B.A. LL.B. Contract drafting and negotiation, trademark law, indirect taxation, Section 138 NI Act matters &amp; civil litigation. Enrolled with the Bar Council. AIBE Registered Practitioner.</p>
           <a class="attorney-linkedin" href="mailto:lovely@thelsassociates.com" style="display:block; margin-top:12px; text-transform:none; letter-spacing:0.02em; font-size:16px; text-decoration:underline; text-underline-offset:3px;">lovely@thelsassociates.com</a>
           <a class="attorney-linkedin" style="margin-top:8px;" href="https://www.linkedin.com/in/adv-lovely-singh/" target="_blank" rel="noopener">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21h-4V9z" fill="#1B4E4B"/></svg>
@@ -881,7 +881,7 @@
           <div class="attorney-photo"><img src="sonakshi.jpg" alt="Sonakshi Verma, Managing Partner" width="440" height="440"></div>
           <h3>Sonakshi Verma</h3>
           <div class="role">Managing Partner</div>
-          <p>Civil litigation, Section 138 NI Act matters, trademark law &amp; commercial agreements. Works mainly with NBFC clients.</p>
+          <p>B.B.A. LL.B., LL.M. (Corporate and Finance Law). Civil litigation, Section 138 NI Act matters, trademark law &amp; commercial agreements. Works mainly with NBFC clients.</p>
           <a class="attorney-linkedin" href="mailto:sonakshi@thelsassociates.com" style="display:block; margin-top:12px; text-transform:none; letter-spacing:0.02em; font-size:16px; text-decoration:underline; text-underline-offset:3px;">sonakshi@thelsassociates.com</a>
           <a class="attorney-linkedin" style="margin-top:8px;" href="https://www.linkedin.com/in/sonakshi-verma-52729a110/" target="_blank" rel="noopener">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21h-4V9z" fill="#1B4E4B"/></svg>
