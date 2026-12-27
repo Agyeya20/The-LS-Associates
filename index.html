@@ -559,6 +559,8 @@
   @media (max-width:980px){ .book-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:640px){ .book-grid{ grid-template-columns:1fr; } .book{ min-height:230px; } }
   @media (prefers-reduced-motion:reduce){ .book-cover{ transition:none; } }
+  @media (min-width:981px){ .book:last-child:nth-child(3n+1){ grid-column:2; } }
+  @media (min-width:641px) and (max-width:980px){ .book:last-child:nth-child(odd){ grid-column:1 / -1; justify-self:center; width:calc(50% - 11px); } }
   /* running numbers below the banner */
   .numbers{ background:linear-gradient(135deg,var(--teal-700),var(--teal-900)); border-top:1px solid rgba(201,172,126,0.45); padding:52px 0; }
   .numbers .wrap{ display:grid; grid-template-columns:repeat(3,1fr); }
@@ -569,6 +571,30 @@
   .numbers .nb-label::before{ content:''; display:block; height:3px; width:64px; margin:0 auto 10px; background:var(--brass-light); transition:width 1.6s cubic-bezier(.2,.8,.2,1); }
   .numbers.waiting .nb-label::before{ width:0; }
   @media (max-width:640px){ .numbers{ padding:34px 0; } .numbers .wrap{ padding-left:12px; padding-right:12px; } .numbers .nb-value{ font-size:40px; } .numbers .nb-label{ font-size:15px; } .numbers .nb-label::before{ width:40px; } }
+  /* our approach: three points joined by a gold line */
+  .ap-section{ background:linear-gradient(160deg,var(--teal-800),var(--teal-900)); color:var(--cream); position:relative; z-index:2; }
+  .ap-head{ text-align:center; max-width:980px; margin:0 auto 56px; }
+  .ap-head .eyebrow{ color:var(--brass-light); }
+  .ap-head h2{ color:var(--cream); font-size:clamp(28px,3.2vw,40px); line-height:1.25; margin:16px 0 0; text-wrap:balance; }
+  .ap-head p{ color:rgba(244,240,227,0.9); max-width:760px; margin:16px auto 0; font-size:18px; line-height:1.65; }
+  .ap-path{ display:grid; grid-template-columns:repeat(3,1fr); position:relative; text-align:center; }
+  .ap-path::before, .ap-path::after{ content:''; position:absolute; left:16.66%; top:55px; height:2px; }
+  .ap-path::before{ right:16.66%; background:rgba(201,172,126,0.22); }
+  .ap-path::after{ width:66.68%; background:var(--brass-light); transition:width 2s cubic-bezier(.4,0,.2,1) .3s; }
+  .ap-step{ padding:0 24px; position:relative; z-index:1; }
+  .ap-step h3{ font-size:22px; margin:0 0 8px; color:var(--cream); }
+  .ap-step p{ margin:0; line-height:1.55; color:rgba(244,240,227,0.86); }
+  .ap-dot{ width:112px; height:112px; margin:0 auto 22px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--teal-900); border:2px solid var(--brass-light); color:var(--brass-light); transition:background .3s, color .3s, opacity .5s, transform .7s cubic-bezier(.2,1.6,.4,1); }
+  .ap-dot svg{ width:48px; height:48px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .ap-step:hover .ap-dot{ background:var(--brass-light); color:var(--teal-900); }
+  .ap-wait::after{ width:0; }
+  .ap-wait .ap-dot{ opacity:0; transform:scale(.4); }
+  .ap-step:nth-child(2) .ap-dot{ transition-delay:0s,0s,.8s,.8s; } .ap-step:nth-child(3) .ap-dot{ transition-delay:0s,0s,1.6s,1.6s; }
+  @media (max-width:860px){
+    .ap-head{ margin-bottom:40px; }
+    .ap-path{ grid-template-columns:1fr; gap:38px; }
+    .ap-path::before, .ap-path::after{ display:none; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -778,30 +804,38 @@
           </span>
         </a>
 
+        <a class="book" href="practice-areas.html#service-07">
+          <span class="book-inside"><span class="book-desc">Customs disputes, import and export compliance, foreign trade policy matters, and trade remedy proceedings.</span><span class="book-more">Read more &rarr;</span></span>
+          <span class="book-cover">
+            <span class="book-front"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9"/></svg><h3>Customs, EXIM and International Trade Laws</h3></span>
+            <span class="book-back" aria-hidden="true"></span>
+          </span>
+        </a>
+
       </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="section about reveal" id="about">
-    <div class="wrap about-grid">
-      <div>
-        <span class="eyebrow">Our Approach</span>
-        <h2 style="margin-top:16px; font-size:clamp(28px,3.2vw,38px);">Deliberate strategy over billable hours</h2>
-        <p style="color:var(--ink-soft); margin-top:16px; max-width:52ch;">We built LS Associates on a simple premise: clients deserve direct partner access, clear communication, and a plan — not paperwork. Every matter is led personally by a managing partner from intake to resolution.</p>
-        <div class="approach-list">
-          <div class="approach-item">
-            <div class="approach-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-9" stroke="#1B4E4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><h4>Direct Partner Access</h4><p>You speak with the attorney handling your case — not a rotating case manager.</p></div>
-          </div>
-          <div class="approach-item">
-            <div class="approach-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-9" stroke="#1B4E4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><h4>Transparent Fee Structures</h4><p>Clear costs discussed upfront, with contingency options for eligible matters.</p></div>
-          </div>
-          <div class="approach-item">
-            <div class="approach-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-9" stroke="#1B4E4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><h4>Trial-Ready Preparation</h4><p>Every case is prepared as if it will go to trial, which is how most get settled well.</p></div>
-          </div>
+  <section class="section ap-section" id="about">
+    <div class="wrap">
+      <div class="ap-head">
+        <span class="eyebrow">About LS Associates</span>
+        <h2>Careful Analysis. Practical Strategy. Personal Attention.</h2>
+        <p>LS Associates is a corporate and civil law firm built on careful legal analysis, clear strategy and close attention to every client. Led by two managing partners and supported by 25+ legal professionals, we provide advice and representation shaped around each client’s goals.</p>
+      </div>
+      <div class="ap-path">
+        <div class="ap-step">
+          <div class="ap-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg></div>
+          <h3>Experienced Partners</h3><p>Focused experience in contracts, trademark law, indirect taxation and civil litigation.</p>
+        </div>
+        <div class="ap-step">
+          <div class="ap-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 21V10l5 3V10l5 3V10l6 3v8M7 17h2M12 17h2M17 17h1M17 12V3h3v10"/></svg></div>
+          <h3>Sector Understanding</h3><p>Our partners work closely with manufacturing and NBFC clients and know the issues they face.</p>
+        </div>
+        <div class="ap-step">
+          <div class="ap-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2M16 16l3-8 3 8c-.9.6-1.9 1-3 1s-2.1-.4-3-1M2 16l3-8 3 8c-.9.6-1.9 1-3 1s-2.1-.4-3-1"/></svg></div>
+          <h3>Advice to Representation</h3><p>From drafting and advisory work to courts and tribunals, we support your matter at every stage.</p>
         </div>
       </div>
     </div>
@@ -867,6 +901,7 @@
             <option>Employment &amp; Labour Law</option>
             <option>Intellectual Property Rights (IPR)</option>
             <option>Civil Law &amp; Litigation</option>
+            <option>Customs, EXIM and International Trade Laws</option>
           </select>
           <button type="submit" class="btn btn-primary">Submit Request</button>
         <div class="form-status" role="status" aria-live="polite" style="margin-top:12px;font-size:16.5px;"></div>
@@ -906,6 +941,7 @@
           <li><a href="practice-areas.html">Employment Law</a></li>
           <li><a href="practice-areas.html">Intellectual Property (IPR)</a></li>
           <li><a href="practice-areas.html">Civil Law &amp; Litigation</a></li>
+          <li><a href="practice-areas.html">Customs, EXIM &amp; Trade Laws</a></li>
         </ul>
       </div>
       <div>
@@ -922,7 +958,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 LS Associates. All Rights Reserved.</span>
+      <span>© 2027 LS Associates. All Rights Reserved.</span>
       <span class="legal-links"><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Use</a> &nbsp;·&nbsp; <a href="disclaimer.html">Disclaimer</a></span>
       <span>As per the Bar Council of India Rules, this website is for information only and does not constitute solicitation.</span>
     </div>
@@ -1168,6 +1204,17 @@
       else if(!e.isIntersecting && shown){ shown=false; reset(); }
     });
   },{threshold:[0,0.4]}).observe(band);
+})();
+</script>
+<script>
+/* the three points appear and the line draws when scrolled into view */
+(function(){
+  var box=document.querySelector('.ap-path');
+  if(!box || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  box.classList.add('ap-wait');
+  new IntersectionObserver(function(entries,obs){
+    entries.forEach(function(e){ if(e.isIntersecting){ box.classList.remove('ap-wait'); obs.disconnect(); } });
+  },{threshold:0.2}).observe(box);
 })();
 </script>
 </body>
