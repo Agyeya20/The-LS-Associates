@@ -518,6 +518,10 @@
   .hero-grid > *{ min-width:0; }
   .hero-actions{ flex-wrap:wrap; }
   @media (max-width:360px){ .hero-actions .btn{ width:100%; padding-left:12px; padding-right:12px; text-align:center; justify-content:center; } .seal-wrap img{ max-width:100%; height:auto; } }
+  /* logo watermark: fills the empty side of each page without getting in the way of clicks */
+  body::after{ content:''; position:fixed; z-index:1; pointer-events:none; width:520px; height:520px; left:50%; top:50%; transform:translate(-50%,-50%); background:url('logo.png') center / contain no-repeat; opacity:0.09; }
+  @media (max-width:680px){ body::after{ width:86vw; height:86vw; opacity:0.06; } }
+  .hero, .attorney-photo, .team-profile-photo, .cta-box{ position:relative; z-index:2; }  /* keep the watermark behind these */
 </style>
 <script type="application/ld+json">
 {
@@ -760,7 +764,7 @@
       </div>
       <div class="attorney-grid reveal-stagger">
         <div class="attorney-card">
-          <div class="attorney-photo"><div class="avatar-mono">LS</div></div>
+          <div class="attorney-photo"><img src="lovely.jpg" alt="Lovely Singh, Managing Partner" width="480" height="480"></div>
           <h3>Lovely Singh</h3>
           <div class="role">Managing Partner</div>
           <p>Contract drafting, trademark law &amp; indirect taxation. Enrolled with the Bar Council of Delhi. Works mainly with manufacturing clients.</p>
@@ -771,7 +775,7 @@
           </a>
         </div>
         <div class="attorney-card">
-          <div class="attorney-photo"><div class="avatar-mono">SV</div></div>
+          <div class="attorney-photo"><img src="sonakshi.jpg" alt="Sonakshi Verma, Managing Partner" width="440" height="440"></div>
           <h3>Sonakshi Verma</h3>
           <div class="role">Managing Partner</div>
           <p>Civil litigation, Section 138 NI Act matters, trademark law &amp; commercial agreements. Works mainly with NBFC clients.</p>
