@@ -454,21 +454,32 @@
   .nav-cta .btn{ font-size:14px; padding:12px 16px; }
   .trust-strip span{ font-size:13px; letter-spacing:0.08em; }
   @media (max-width:1180px){ .nav-cta .btn-outline{ display:none; } }
-  /* seven menu items: tighten spacing and drop the header email button sooner */
   .legal-links a{ text-decoration:underline; text-underline-offset:3px; }
-  @media (max-width:1500px){ header .nav-cta .btn-outline{ display:none; } }
-  @media (min-width:981px) and (max-width:1250px){ header .nav-links{ gap:16px; } header .nav-links a{ font-size:13.5px; } header .nav-cta{ display:none; } }
   .recog-card{ border:1px solid var(--line); border-top:3px solid #A9895A; padding:34px 36px; max-width:860px; }
   .recog-card span{ font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:#7C5E2E; }
   .recog-card h2{ font-size:clamp(22px,2.4vw,30px); margin:12px 0 14px; }
   .recog-card p{ color:var(--ink-soft); font-size:16.5px; margin-bottom:12px; }
   .recog-card a{ color:var(--teal-700); text-decoration:underline; text-underline-offset:3px; }
-  @media (min-width:981px) and (max-width:1380px){ header .nav-links{ gap:16px; } header .nav-links a{ font-size:13.5px; } }
-  @media (max-width:1380px){ header .brand-word{ white-space:nowrap; } header .nav-cta .btn{ white-space:nowrap; } }
   .recog-card h3{ font-size:19px; margin:22px 0 8px; }
   .recog-card ul{ margin:0 0 16px; color:var(--ink-soft); font-size:16.5px; list-style:none; }
   .recog-card li{ margin-bottom:6px; padding-left:22px; position:relative; }
   .recog-card li::before{ content:''; position:absolute; left:2px; top:calc(0.8em - 3px); width:6px; height:6px; border-radius:50%; background:#7C5E2E; }
+  /* header layout: same width as the page content, with clear space between logo, menu and button */
+  header nav.wrap{ gap:32px; }
+  header .brand{ flex-shrink:0; gap:12px; }
+  header .brand-word{ font-size:19px; white-space:nowrap; }
+  header .brand-word span{ font-size:12.5px; letter-spacing:0.12em; }
+  header .nav-links{ gap:17px; }
+  header .nav-links a{ font-size:13px; letter-spacing:0.02em; }
+  header .nav-cta{ flex-shrink:0; }
+  header .nav-cta .btn-outline{ display:none; }
+  header .nav-cta .btn{ font-size:13px; padding:11px 13px; white-space:nowrap; }
+  @media (max-width:1159px){ header .nav-cta{ display:none; } }
+  @media (max-width:979px){
+    header .nav-links{ display:none; }
+    header .menu-toggle{ display:flex; }
+    .mobile-menu{ overflow-y:auto; }
+  }
 </style>
 
 <script type="application/ld+json">
