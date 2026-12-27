@@ -522,6 +522,16 @@
   body::after{ content:''; position:fixed; z-index:1; pointer-events:none; width:520px; height:520px; left:50%; top:50%; transform:translate(-50%,-50%); background:url('logo.png') center / contain no-repeat; opacity:0.09; }
   @media (max-width:680px){ body::after{ width:86vw; height:86vw; opacity:0.06; } }
   .hero, .attorney-photo, .team-profile-photo, .cta-box{ position:relative; z-index:2; }  /* keep the watermark behind these */
+  /* Lady Justice (Supreme Court of India) behind the home banner; the dark backdrop of the photo drops out */
+  .hero::after{ content:''; position:absolute; z-index:1; pointer-events:none; top:96px; bottom:0; left:53%; transform:translateX(-50%); aspect-ratio:280/430;
+    background:url('lady-justice.jpg') center / cover no-repeat; filter:grayscale(1) brightness(0.78) contrast(1.55); mix-blend-mode:screen; opacity:0.34;
+    -webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 46%, #000 62%, transparent 96%); mask-image:radial-gradient(ellipse 52% 54% at 50% 46%, #000 62%, transparent 96%); }
+  @media (max-width:980px){ .hero::after{ left:50%; top:330px; bottom:auto; height:640px; opacity:0.22; } }
+  .photo-credit{ position:absolute; z-index:3; right:14px; bottom:8px; margin:0; font-size:11px; color:rgba(244,240,227,0.6); }
+  .photo-credit a{ text-decoration:underline; }
+  /* logo moved right so Lady Justice stays clear */
+  @media (min-width:981px){ .seal-wrap{ left:clamp(0px, calc((100vw - 1180px) / 2 + 20px), 140px); } }
+  @media (min-width:981px) and (max-width:1179px){ .seal-wrap{ justify-content:flex-end; } .seal-wrap img{ width:min(100%, 300px); } }
 </style>
 <script type="application/ld+json">
 {
@@ -629,6 +639,8 @@
   <!-- HERO -->
   <section class="hero">
     <canvas id="heroParticles" aria-hidden="true"></canvas>
+    <p class="photo-credit">Lady Justice photo: <a href="https://commons.wikimedia.org/wiki/File:Nyay_Devi_India.png" target="_blank" rel="noopener">Karan.jr.Singh</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, cropped and toned</p>
+
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">Led by Experienced Managing Partners</span>
