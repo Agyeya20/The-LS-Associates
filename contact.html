@@ -379,6 +379,27 @@
   .contact-form-card input, .contact-form-card select, .contact-form-card textarea{ width:100%; padding:13px 14px; margin-bottom:14px; border:1px solid var(--line); background:#fff; font-family:'Times New Roman', Times, serif; font-size:16.5px; border-radius:2px; color:var(--ink); }
   .contact-form-card textarea{ resize:vertical; min-height:100px; }
   .contact-form-card button{ width:100%; justify-content:center; border:none; }
+  /* Contact: split panel */
+  .ct-section{ position:relative; z-index:2; }  /* keep the watermark behind the panel */
+  .ct-split{ display:grid; grid-template-columns:2fr 3fr; border-radius:16px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); background:#FBF8EF; }
+  .ct-dark{ background:var(--teal-900); color:var(--cream); padding:44px 38px; }
+  .ct-dark .eyebrow{ color:var(--brass-light); }
+  .ct-dark h2{ color:var(--cream); }
+  .ct-dark .contact-info-item p{ color:var(--cream); }
+  .ct-dark .contact-info-item h4{ color:var(--cream); }
+  .ct-dark .contact-info-item a{ color:inherit; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+  .ct-dark .contact-info-item .icon{ background:var(--cream); border:0; }
+  .ct-split .contact-form-card{ background:transparent; padding:44px; }
+  .ct-split .contact-form-card input, .ct-split .contact-form-card select, .ct-split .contact-form-card textarea{ border-radius:8px; }
+  .ct-split .contact-form-card button{ border-radius:8px; background:var(--teal-700); color:var(--cream); }
+  .ct-split .contact-form-card button:hover{ background:var(--teal-900); }
+  .ct-two{ display:grid; grid-template-columns:1fr 1fr; column-gap:14px; }
+  .ct-map{ aspect-ratio:auto; height:300px; margin-top:26px; border-radius:16px; }
+  @media (max-width: 900px){ .ct-split{ grid-template-columns:1fr; } }
+  @media (max-width: 600px){
+    .ct-two{ grid-template-columns:1fr; }
+    .ct-dark, .ct-split .contact-form-card{ padding:32px 22px; }
+  }
   @media (max-width: 900px){
     .value-grid{ grid-template-columns:repeat(2,1fr); }
     .service-detail-grid{ grid-template-columns:1fr; gap:20px; }
@@ -588,9 +609,10 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap contact-grid reveal">
-      <div>
+  <section class="section ct-section">
+    <div class="wrap reveal">
+      <div class="ct-split">
+      <div class="ct-dark">
         <span class="eyebrow">Reach Us</span>
         <h2 style="margin-top:16px; font-size:clamp(26px,3vw,34px);">Office &amp; contact details</h2>
         <div class="contact-info-list">
@@ -600,15 +622,12 @@
           </div>
           <div class="contact-info-item">
             <div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.5" stroke="#1B4E4B" stroke-width="1.6"/><path d="M2.5 5l6.5 5 6.5-5" stroke="#1B4E4B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><h4>Email</h4><p>legal@thelsassociates.com</p></div>
+            <div><h4>Email</h4><p><a href="mailto:legal@thelsassociates.com">legal@thelsassociates.com</a></p></div>
           </div>
           <div class="contact-info-item">
             <div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#1B4E4B" stroke-width="1.6"/><path d="M9 5v4l3 2" stroke="#1B4E4B" stroke-width="1.6" stroke-linecap="round"/></svg></div>
             <div><h4>Office Hours</h4><p>Monday &ndash; Friday, 10:00 AM &ndash; 7:00 PM IST</p></div>
           </div>
-        </div>
-        <div class="map-frame" style="margin-top:34px;">
-          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=77.194%2C28.525%2C77.224%2C28.545&amp;layer=mapnik&amp;marker=28.5355%2C77.2090" title="LS Associates office location map" loading="lazy"></iframe>
         </div>
       </div>
       <div class="contact-form-card">
@@ -618,10 +637,12 @@
           <input type="hidden" name="subject" value="New consultation request - thelsassociates.com">
           <input type="hidden" name="from_name" value="LS Associates Website">
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
-                    <input type="text" name="name" placeholder="Full name *" required>
-          <input type="text" name="company" placeholder="Company name">
-          <input type="email" name="email" placeholder="Email address *" required>
-          <input type="tel" name="phone" placeholder="Phone number *" required>
+          <div class="ct-two">
+            <input type="text" name="name" placeholder="Full name *" required>
+            <input type="text" name="company" placeholder="Company name">
+            <input type="email" name="email" placeholder="Email address *" required>
+            <input type="tel" name="phone" placeholder="Phone number *" required>
+          </div>
           <select name="service" required>
             <option value="" disabled selected>Select a service *</option>
             <option>Corporate Governance &amp; Company Law</option>
@@ -637,6 +658,10 @@
         <div class="form-status" role="status" aria-live="polite" style="margin-top:12px;font-size:16.5px;"></div>
         </form>
         <p style="font-size:14px; color:var(--ink-soft); margin-top:16px; line-height:1.5;">As per the Bar Council of India Rules, submitting this form is at your own initiative and does not constitute solicitation. No attorney-client relationship is formed until formally engaged.</p>
+      </div>
+      </div>
+      <div class="map-frame ct-map">
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=77.194%2C28.525%2C77.224%2C28.545&amp;layer=mapnik&amp;marker=28.5355%2C77.2090" title="LS Associates office location map" loading="lazy"></iframe>
       </div>
     </div>
   </section>
