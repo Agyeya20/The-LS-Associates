@@ -274,6 +274,20 @@
   .attorney-grid{ display:grid; grid-template-columns:repeat(2, minmax(240px, 300px)); gap:70px; justify-content:center; max-width:760px; margin:0 auto; }
   .attorney-card{ text-align:center; display:flex; flex-direction:column; align-items:center; }
   .attorney-card > p{ flex:1; }
+  /* Featured: centre focus ribbon of publications that covered the judgment */
+  #featured{ position:relative; z-index:2; }  /* keep the watermark behind the ribbon */
+  .ft-focus{ overflow:hidden; padding:42px 0 56px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+  .ft-track{ display:flex; width:max-content; will-change:transform; }
+  .ft-card{ position:relative; z-index:2; flex:0 0 220px; height:190px; margin-right:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:18px; background:#FBF8EF; border:1px solid var(--line); border-radius:14px; text-decoration:none; color:inherit; transform:scale(var(--s,1)); opacity:var(--o,.55); box-shadow:0 14px 28px rgba(21,45,43,var(--sh,0)); }
+  .ft-card:focus-visible{ outline:2px solid #7C5E2E; outline-offset:3px; }
+  .ft-card svg{ width:28px; height:28px; margin-bottom:10px; fill:none; stroke:#7C5E2E; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .ft-card h3{ font-size:20px; margin-bottom:5px; }
+  .ft-card p{ font-size:15.5px; color:var(--ink-soft); margin-bottom:10px; }
+  .ft-card .ft-read{ font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; color:#7C5E2E; }
+  /* visitors who turn motion off get all the cards, standing still */
+  .ft-still{ padding:0 20px; -webkit-mask-image:none; mask-image:none; }
+  .ft-still .ft-track{ width:auto; flex-wrap:wrap; justify-content:center; gap:22px; }
+  .ft-still .ft-card{ margin-right:0; opacity:1; }
   .attorney-photo{ position:relative; width:100%; aspect-ratio:1/1; border-radius:50%; overflow:hidden; margin-bottom:20px; border:1px solid var(--line); }
   .attorney-photo img{ width:100%; height:100%; object-fit:cover; filter:grayscale(15%); transition:filter .3s ease, transform .5s ease; }
   .attorney-card:hover .attorney-photo img{ filter:grayscale(0%); transform:scale(1.05); }
@@ -685,7 +699,6 @@
       <li><a href="practice-areas.html">Practice Areas</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="team.html">Team</a></li>
-      <li><a href="recognitions.html">Recognitions</a></li>
       <li><a href="resources.html">Resources</a></li>
       <li><a href="careers.html">Careers</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -703,7 +716,6 @@
       <a href="practice-areas.html">Practice Areas</a>
       <a href="about.html">About</a>
       <a href="team.html">Team</a>
-      <a href="recognitions.html">Recognitions</a>
       <a href="resources.html">Resources</a>
       <a href="careers.html">Careers</a>
       <a href="contact.html">Contact</a>
@@ -892,6 +904,114 @@
     </div>
   </section>
 
+  <!-- FEATURED -->
+  <section class="section reveal" id="featured">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">In the News</span>
+        <h2>Featured</h2>
+        <p>Coverage of a 2022 Delhi High Court judgment in which our Managing Partner appeared as one of the counsel for the petitioners.</p>
+      </div>
+    </div>
+    <div class="ft-focus">
+      <div class="ft-track">
+        <a class="ft-card" href="https://www.livelaw.in/news-updates/delhi-high-court-igst-refund-deducting-differential-amount-duty-drawback-211317" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2V4zM5 21h14M9 7h6M9 11h6"/></svg>
+          <h3>LiveLaw</h3>
+          <p>News report</p>
+          <span class="ft-read">Read &rarr;</span>
+        </a>
+        <a class="ft-card" href="https://indiankanoon.org/doc/9473170/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2V4zM5 21h14M9 7h6M9 11h6"/></svg>
+          <h3>Indian Kanoon</h3>
+          <p>Full text of the judgment</p>
+          <span class="ft-read">Read &rarr;</span>
+        </a>
+        <a class="ft-card" href="https://taxguru.in/goods-and-service-tax/refund-of-igst-allowed-on-exported-goods-after-deduction-of-drawback-duty.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2V4zM5 21h14M9 7h6M9 11h6"/></svg>
+          <h3>TaxGuru</h3>
+          <p>Article</p>
+          <span class="ft-read">Read &rarr;</span>
+        </a>
+        <a class="ft-card" href="https://www.legal500.com/intelligence/india/tax/bi-monthly-tax-newsletter-for-the-month-of-october-%E2%80%93-november-2022" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2V4zM5 21h14M9 7h6M9 11h6"/></svg>
+          <h3>Legal 500</h3>
+          <p>Tax newsletter by Phoenix Legal</p>
+          <span class="ft-read">Read &rarr;</span>
+        </a>
+        <a class="ft-card" href="https://taxreply.com/gst-case-laws/KISHAN-LAL-KURIA-MAL-INTERNATIONAL-AND-OTHERS-vs-UNION-OF-INDIA-AND-OTHERS-HC-Order-Delhi-6426.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2V4zM5 21h14M9 7h6M9 11h6"/></svg>
+          <h3>TaxReply</h3>
+          <p>Case law summary</p>
+          <span class="ft-read">Read &rarr;</span>
+        </a>
+        <a class="ft-card" href="https://www.taxtmi.com/article/detailed?id=10754" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2V4zM5 21h14M9 7h6M9 11h6"/></svg>
+          <h3>Tax Management India</h3>
+          <p>Article</p>
+          <span class="ft-read">Read &rarr;</span>
+        </a>
+        <a class="ft-card" href="https://www.lexology.com/library/detail.aspx?g=6bdee331-9bd5-417a-a9f6-d0bc663be911" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2V4zM5 21h14M9 7h6M9 11h6"/></svg>
+          <h3>Lexology</h3>
+          <p>Article</p>
+          <span class="ft-read">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var box = document.querySelector('.ft-focus');
+    if(!box) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ box.classList.add('ft-still'); return; }
+    var track = box.querySelector('.ft-track');
+    var originals = Array.prototype.slice.call(track.children);
+    for(var k = 0; k < 2; k++){
+      originals.forEach(function(card){
+        var copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.tabIndex = -1;
+        track.appendChild(copy);
+      });
+    }
+    var cards = Array.prototype.slice.call(track.children);
+    var x = 0, last = 0, hover = false, frame = 0;
+    function draw(now){
+      var pitch = cards[1].offsetLeft - cards[0].offsetLeft;
+      var width = cards[0].offsetWidth;
+      var set = pitch * originals.length;
+      if(last && !hover && !box.contains(document.activeElement)){ x = (x + Math.min(now - last, 50) * 0.036) % set; }
+      last = now;
+      track.style.transform = 'translateX(' + (-x) + 'px)';
+      var middle = box.clientWidth / 2;
+      cards.forEach(function(card, i){
+        var near = Math.max(0, 1 - Math.abs(i * pitch + width / 2 - x - middle) / 300);
+        card.style.setProperty('--s', (1 + 0.28 * near).toFixed(3));
+        card.style.setProperty('--o', (0.55 + 0.45 * near).toFixed(2));
+        card.style.setProperty('--sh', (0.25 * near).toFixed(2));
+      });
+      frame = requestAnimationFrame(draw);
+    }
+    box.addEventListener('pointerenter', function(){ hover = true; });
+    box.addEventListener('pointerleave', function(){ hover = false; });
+    box.addEventListener('pointercancel', function(){ hover = false; });
+    box.addEventListener('focusin', function(e){
+      /* bring a card reached with the keyboard to the middle */
+      var i = cards.indexOf(e.target);
+      if(i < 0) return;
+      box.scrollLeft = 0;
+      x = i * (cards[1].offsetLeft - cards[0].offsetLeft) + cards[0].offsetWidth / 2 - box.clientWidth / 2;
+    });
+    /* only animate while the section is on screen */
+    new IntersectionObserver(function(entries){
+      var on = entries[0].isIntersecting;
+      cancelAnimationFrame(frame); last = 0;
+      if(on) frame = requestAnimationFrame(draw);
+    }).observe(box);
+  })();
+  </script>
+
   <!-- CTA -->
   <section class="cta-band reveal" id="contact">
     <div class="wrap">
@@ -944,7 +1064,6 @@
           <li><a href="about.html">About Us</a></li>
           <li><a href="team.html">Our Team</a></li>
           <li><a href="careers.html">Careers</a></li>
-          <li><a href="recognitions.html">Recognitions</a></li>
           <li><a href="resources.html">Resources</a></li>
         </ul>
       </div>
