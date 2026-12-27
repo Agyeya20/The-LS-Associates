@@ -482,6 +482,16 @@
     header .menu-toggle{ display:flex; }
     .mobile-menu{ overflow-y:auto; }
   }
+  /* small screens: the disclaimer must scroll, and form columns must not overflow */
+  .disclaimer-gate{ overflow-y:auto; align-items:flex-start; }
+  .disclaimer-gate .gate-box{ margin:auto; }
+  @media (max-width:680px){
+    .disclaimer-gate{ padding:14px; }
+    .disclaimer-gate .gate-box{ padding:28px 20px; }
+  }
+  .cta-box > *, .cta-form > *{ min-width:0; }
+  .cta-form input:not([type=checkbox]):not([type=hidden]), .cta-form select, .cta-form textarea{ width:100%; max-width:100%; box-sizing:border-box; }
+  @media (max-width:980px){ .cta-box{ grid-template-columns:minmax(0,1fr) !important; } }
 </style>
 
 <script type="application/ld+json">
